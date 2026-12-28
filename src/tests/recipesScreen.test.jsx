@@ -297,7 +297,9 @@ describe('the shell ramp at 260 rows', () => {
        wide surfaces — one wrapper, both layouts, one ramp behind them. */
     const row = frame.children[1]
     expect(row.style.display).toBe('flex')
-    const scroller = [...row.children].find(c => c.style.overflowY === 'auto')
+    /* One level down since the phone's top bar: the scroller shares a
+       column with it. */
+    const scroller = [...row.querySelectorAll('*')].find(c => c.style.overflowY === 'auto')
     expect(scroller).toBeTruthy()
     expect(scroller.contains(listed[0])).toBe(true)
     expect(scroller.contains(listed[listed.length - 1])).toBe(true)

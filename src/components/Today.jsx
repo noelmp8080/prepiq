@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Card, { CARD_ROW_RULE, CARD_CELL_RULE, EmptyBlock } from './Card'
-import Logo from './Logo'
 import ScreenHeader from './ScreenHeader'
 import Thumb from './Thumb'
 import RecipeSheet from './RecipeSheet'
@@ -112,17 +111,8 @@ export default function Today({ onChange, onOpenSettings, onReset, surface = 'ph
 
   return (
     <div>
-      {/* ── Logo lockup — PHONE ONLY ──────────────────────────────
-          The rail carries the lockup on wide, and two [IQ] tiles on one
-          screen is the app telling you twice where you are. Surface
-          -conditional rather than deleted: the phone has no rail and
-          would lose its only wordmark. */}
-      {!wide && (
-        <div style={{ padding: '18px 20px 0' }}>
-          <Logo size={30} />
-        </div>
-      )}
-
+      {/* No lockup here: the shell's top bar carries it on phone, beside
+          the Food and Workout switch, and the rail carries it on wide. */}
       <ScreenHeader
         surface={surface}
         eyebrow={dateEyebrow()}

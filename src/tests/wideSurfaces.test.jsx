@@ -98,7 +98,7 @@ describe('the rail', () => {
     expect(html).toContain('padding:22px 16px')
     expect(html).toContain('min-height:44px')
     expect(html).toContain('font-size:13px')
-    expect(html).toContain('MEAL PREP')            // the full lockup caption
+    expect(html).toContain('>PrepFit<')            // the full lockup: mark and name
   })
 
   it('carries the handoff surface treatment', () => {
@@ -110,7 +110,7 @@ describe('the rail', () => {
 
   it('shows the 34px tile collapsed and the full lockup expanded', () => {
     expect(render()).toContain('width:34px')
-    expect(render()).not.toContain('MEAL PREP')
+    expect(render()).not.toContain('>PrepFit<')
     expect(render({ expanded: true })).toContain('width:34px')
   })
 

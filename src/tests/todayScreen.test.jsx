@@ -238,10 +238,11 @@ describe('the macro card', () => {
 })
 
 describe('chrome', () => {
-  it('carries the logo lockup and a mono date eyebrow', async () => {
+  /* The lockup moved to the shell's top bar, beside the Food and
+     Workout switch, so it is on every screen of both sections. */
+  it('carries a mono date eyebrow and leaves the lockup to the top bar', async () => {
     await mountWith()
-    expect(text()).toContain('Prep')
-    expect(text()).toContain('IQ')
+    expect(text()).not.toContain('PrepFit')
     expect(text()).toMatch(/[A-Z]{3} · [A-Z]{3} \d{1,2}/)
   })
 

@@ -42,7 +42,7 @@
  * The page behind the shell is `--pq-page`, so an overscroll bounce
  * reveals the ramp's own ground rather than white.
  */
-export default function Shell({ children, nav, rail, overlay, wide = false }) {
+export default function Shell({ children, nav, rail, top, overlay, wide = false }) {
   /* WIDE PUTS THE RAIL BESIDE THE SCROLLER, not above it. The ramp layer
      is unchanged — still absolute, still inset:0, still clipped by the
      same fixed frame — so every card on every surface sits on the same
@@ -81,8 +81,10 @@ export default function Shell({ children, nav, rail, overlay, wide = false }) {
         display: 'flex', minHeight: 0,
       }}>
         {rail}
-        <div style={{
-          flex: 1, minWidth: 0,
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        {top}
+        <div data-scroller style={{
+          flex: 1, minWidth: 0, minHeight: 0,
           overflowY: 'auto',
           overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
@@ -91,6 +93,7 @@ export default function Shell({ children, nav, rail, overlay, wide = false }) {
           paddingBottom: rail ? 0 : 'var(--pq-nav-clearance)',
         }}>
           {children}
+        </div>
         </div>
       </div>
 

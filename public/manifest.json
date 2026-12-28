@@ -1,7 +1,7 @@
 {
-  "name": "PrepIQ",
-  "short_name": "PrepIQ",
-  "description": "High-protein meal prep recipes and weekly planning",
+  "name": "PrepFit",
+  "short_name": "PrepFit",
+  "description": "Meal prep, weekly planning and workouts",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

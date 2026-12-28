@@ -188,18 +188,16 @@ describe('every screen puts its title in the header, above the body', () => {
 
 /* ── The duplicated chrome ────────────────────────────────────────── */
 describe('wide drops the chrome the rail already carries', () => {
-  it('shows one logo on phone and none on wide', async () => {
+  /* The lockup is the shell's now: the phone's top bar carries it beside
+     the Food and Workout switch, and the rail carries it on wide. A
+     screen that drew its own would show it twice. */
+  it('draws no logo of its own on any surface', async () => {
     await mount('Today', 'phone')
-    expect(host.textContent).toContain('Prep')
-    const phoneTiles = [...host.querySelectorAll('*')].filter(e => e.style.width === '30px')
-    expect(phoneTiles.length).toBe(1)
+    expect(host.textContent).not.toContain('PrepFit')
     act(() => root.unmount()); host.remove(); root = null
 
-    /* On wide the rail carries the lockup — two [IQ] tiles on one screen
-       is the app telling you twice where you are. */
     await mount('Today', 'tablet')
-    expect(host.textContent).not.toContain('Prep')
-    expect([...host.querySelectorAll('*')].filter(e => e.style.width === '30px')).toHaveLength(0)
+    expect(host.textContent).not.toContain('PrepFit')
   })
 
   it('shows the settings gear on phone and none on wide', async () => {
@@ -213,12 +211,10 @@ describe('wide drops the chrome the rail already carries', () => {
   })
 
   /* Conditional, not deleted — the phone has no rail and would lose its
-     only wordmark and its only route to Settings. */
-  it('keeps both in the source, gated on surface', () => {
+     only route to Settings. */
+  it('keeps the gear in the source, gated on surface', () => {
     const src = readFileSync('src/components/Today.jsx', 'utf8')
-    expect(src).toContain('<Logo')
     expect(src).toContain('aria-label="Settings"')
-    expect(src).toMatch(/\{!wide && \(/)
     expect(src).toMatch(/wide \? null : \(/)
   })
 })

@@ -765,6 +765,9 @@ export function AppStoreProvider({ children }) {
     groceryWeekProgress,
     toggleGroceryItemWeek,
     resetApp,
+    /* The workout section saves through the same path, so a failed
+       write shows in the same banner. */
+    cloudWrite,
     defaultGoals: DEFAULT_GOALS,
     goals,
     mealLog,

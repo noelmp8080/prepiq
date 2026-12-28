@@ -13,6 +13,17 @@ import Grocery  from './components/Grocery'
 import Track    from './components/Track'
 import Settings from './components/Settings'
 import ResetSheet from './components/ResetSheet'
+import { WorkoutProvider, useWorkout } from './workout/store'
+import { TopBar, SectionSwitch } from './workout/ui'
+import { WToday, Complete } from './workout/Today'
+import WExercises from './workout/Exercises'
+import WLibrary from './workout/Library'
+import WProgress from './workout/Progress'
+import WSettings from './workout/WorkoutSettings'
+import Session from './workout/Session'
+import Follow from './workout/Follow'
+import HomePlay from './workout/HomePlay'
+import ExerciseSheet from './workout/ExerciseSheet'
 import Auth     from './components/Auth'
 
 function AppInner() {
@@ -21,7 +32,13 @@ function AppInner() {
   } = useAppStore()
   const surface = useSurface()
   const wide = isWide(surface)
-  const [tab,      setTab]      = useState('today')
+  const [foodTab,  setFoodTab]  = useState('today')
+  const [workTab,  setWorkTab]  = useState('wtoday')
+  const [move,     setMove]     = useState(null)
+  const { s: w, patch } = useWorkout()
+  const work = w.section === 'workout'
+  const tab = work ? workTab : foodTab, setTab = work ? setWorkTab : setFoodTab
+  useEffect(() => { if (work) document.querySelector('[data-scroller]')?.scrollTo(0, 0) }, [work, workTab])
   const [skipAuth, setSkipAuth] = useState(() => !!sessionStorage.getItem('skipAuth'))
   const [phoneSettings, setPhoneSettings] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
@@ -40,8 +57,9 @@ function AppInner() {
    * Narrowing off a destination the phone does not have: the pane
    * becomes the sheet in place rather than closing. */
   useEffect(() => {
-    if (!wide && tab === 'goals') { setTab('today'); setPhoneSettings(true) }
-  }, [wide, tab])
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacting to the window being narrowed
+    if (!wide && foodTab === 'goals') { setFoodTab('today'); setPhoneSettings(true) }
+  }, [wide, foodTab])
 
   /* THE GATE IS AUTH-ONLY NOW.
      Data is read off the device at construction, so nothing here is
@@ -84,9 +102,12 @@ function AppInner() {
   return (
     <Shell
       wide={wide}
+      top={wide ? null : <TopBar />}
       rail={wide ? (
         <Rail
           active={tab}
+          section={w.section}
+          switcher={<SectionSwitch stacked={!railExpanded} />}
           onChange={setTab}
           expanded={railExpanded}
           onToggle={setRailExpanded}
@@ -94,10 +115,20 @@ function AppInner() {
         />
       ) : null}
       nav={wide ? null : (
-        <BottomNav active={tab} onChange={setTab}
+        <BottomNav active={tab} section={w.section} onChange={setTab}
                    badges={{ grocery: groceryUnchecked > 0 }} />
       )}
     >
+      {tab === 'wtoday'    && <WToday key="wt" surface={surface} onOpen={setMove} onTab={setTab} />}
+      {tab === 'wmoves'    && <WExercises surface={surface} onOpen={setMove} />}
+      {tab === 'wlibrary'  && <WLibrary surface={surface} onTab={setTab} onOpen={setMove} />}
+      {tab === 'wprogress' && <WProgress surface={surface} onOpen={setMove} onFood={() => { patch({ section: 'food' }); setFoodTab('track') }} />}
+      {tab === 'wsettings' && <WSettings surface={surface} />}
+      {w.session && work && <Session onOpen={setMove} />}
+      {w.house && work && <HomePlay onOpen={setMove} paused={!!move} />}
+      {w.follow && work && <Follow onOpen={setMove} paused={!!move} />}
+      {w.summary && work && <Complete onOpen={setMove} onFood={() => { patch({ section: 'food' }); setFoodTab('today') }} />}
+      {move && <ExerciseSheet id={move} onClose={() => setMove(null)} />}
       {tab === 'today'   && <Today   onChange={setTab} surface={surface}
                                      onOpenSettings={() => setPhoneSettings(true)}
                                      onReset={() => setResetOpen(true)} />}
@@ -125,7 +156,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <AppStoreProvider>
-        <AppInner />
+        {/* Inside the app store: the workout section saves to the same
+            account and reports a failed save in the same banner. */}
+        <WorkoutProvider><AppInner /></WorkoutProvider>
       </AppStoreProvider>
     </ThemeProvider>
   )
