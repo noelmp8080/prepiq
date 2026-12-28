@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Card from './Card'
-import Logo from './Logo'
+import { Brand } from '../workout/ui'
 import { useAppStore } from '../store/useAppStore'
 
 function friendlyError(err) {
@@ -89,7 +89,7 @@ export default function Auth({ onSkip }) {
         display: 'flex', flexDirection: 'column', gap: 24,
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-          <Logo size={34} caption="MEAL PREP" />
+          <Brand />
           <p style={{
             margin: 0, fontFamily: 'var(--pq-mono)', fontSize: 'var(--pq-size-eyebrow)',
             color: 'var(--pq-text-3)', letterSpacing: 'var(--pq-track-eyebrow)',

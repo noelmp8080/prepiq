@@ -391,7 +391,7 @@ export const lsKey = (uid, name) => `prepiq_${scopeOf(uid)}_${name}`
    about one shop on one day, so it should survive signing in. */
 /* `planstart` travels with `weekplan`: the start date is what the plan's
    day order was rotated to, and one without the other reorders a week. */
-export const ADOPTABLE = ['goals', 'weekplan', 'planstart', 'favorites', 'grocery_hidden']
+export const ADOPTABLE = ['goals', 'weekplan', 'planstart', 'favorites', 'grocery_hidden', 'workout', 'workout_photos']
 export const NEVER_ADOPTED = ['grocery', 'grocery_excluded']
 export const adoptedMarker = uid => `prepiq_anon_adopted_${uid}`
 

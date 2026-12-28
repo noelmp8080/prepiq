@@ -1,6 +1,6 @@
-import { Home, Calendar, ChefHat, ShoppingCart, ChartColumn } from 'lucide-react'
+import { Home, Calendar, ChefHat, ShoppingCart, ChartColumn, Dumbbell, PersonStanding, LibraryBig, Settings2 } from 'lucide-react'
 
-/* Bottom nav — 64px, five destinations.
+/* Bottom nav — 64px, five destinations in each of the two sections.
  *
  * Icon shapes are matched to the prototype rather than copied as paths,
  * as the handoff allows since the app already has lucide. Verified
@@ -28,7 +28,16 @@ const TABS = [
   { id: 'track',   label: 'TRACK',   Icon: ChartColumn },
 ]
 
-export default function BottomNav({ active, onChange, badges = {} }) {
+/* The Workout section has its own five. */
+const WORKOUT_TABS = [
+  { id: 'wtoday',    label: 'WORKOUT',   Icon: Dumbbell },
+  { id: 'wmoves',    label: 'EXERCISES', Icon: PersonStanding },
+  { id: 'wlibrary',  label: 'LIBRARY',   Icon: LibraryBig },
+  { id: 'wprogress', label: 'PROGRESS',  Icon: ChartColumn },
+  { id: 'wsettings', label: 'SETTINGS',  Icon: Settings2 },
+]
+
+export default function BottomNav({ active, onChange, badges = {}, section = 'food' }) {
   return (
     <nav
       aria-label="Primary"
@@ -48,7 +57,7 @@ export default function BottomNav({ active, onChange, badges = {} }) {
         zIndex: 100,
       }}
     >
-      {TABS.map(({ id, label, Icon, badge }) => {
+      {(section === 'workout' ? WORKOUT_TABS : TABS).map(({ id, label, Icon, badge }) => {
         const on = active === id
         const color = on ? 'var(--pq-on-accent-ink)' : 'var(--pq-text-faint)'
         return (

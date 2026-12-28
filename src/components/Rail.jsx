@@ -1,5 +1,5 @@
-import { Home, Calendar, ChefHat, ShoppingCart, ChartColumn, Settings as Cog } from 'lucide-react'
-import Logo, { LogoTile } from './Logo'
+import { Home, Calendar, ChefHat, ShoppingCart, ChartColumn, Dumbbell, PersonStanding, LibraryBig, Settings2, Settings as Cog } from 'lucide-react'
+import { Brand } from '../workout/ui'
 
 /* ── The wide-surface rail ────────────────────────────────────────────
  *
@@ -12,7 +12,10 @@ import Logo, { LogoTile } from './Logo'
  * supplies the DEFAULT, and only until the user touches the control —
  * see railIsExpanded in storeLogic.
  *
- * SIX DESTINATIONS, NOT FIVE. Goals joins the five phone tabs here,
+ * TWO SECTIONS, ONE RAIL. Food and Workout each have five
+ * destinations; `section` says which five to list.
+ *
+ * SIX DESTINATIONS, NOT FIVE, in Food. Goals joins the five phone tabs here,
  * because Settings is a pane on wide rather than a sheet. It sits at the
  * foot, after a spacer, exactly as in the prototype: it is a
  * destination, but not one of the five you move between while cooking.
@@ -31,6 +34,14 @@ const ITEMS = [
   { id: 'track',   label: 'Track',   Icon: ChartColumn },
 ]
 
+const WORKOUT_ITEMS = [
+  { id: 'wtoday',    label: 'Workout',   Icon: Dumbbell },
+  { id: 'wmoves',    label: 'Moves',     Icon: PersonStanding },
+  { id: 'wlibrary',  label: 'Library',   Icon: LibraryBig },
+  { id: 'wprogress', label: 'Progress',  Icon: ChartColumn },
+  { id: 'wsettings', label: 'Settings',  Icon: Settings2 },
+]
+
 /* Collapsed and expanded, side by side, so the pairs are readable as
    pairs. Every value is the prototype's. */
 const V = {
@@ -46,7 +57,7 @@ const V = {
   },
 }
 
-export default function Rail({ active, onChange, expanded, onToggle, badges = {} }) {
+export default function Rail({ active, onChange, expanded, onToggle, badges = {}, section = 'food', switcher = null }) {
   const v = expanded ? V.expanded : V.collapsed
 
   const itemStyle = on => ({
@@ -79,17 +90,19 @@ export default function Rail({ active, onChange, expanded, onToggle, badges = {}
         boxShadow: 'var(--pq-rail-edge)',
       }}
     >
-      {/* The lockup. Collapsed shows the 34px tile alone; expanded adds
-          the wordmark and the MEAL PREP caption — both already in
-          Logo.jsx, parameterised in block A for exactly this. */}
+      {/* The lockup. Collapsed shows the 34px mark alone; expanded adds
+          the name. */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 0 22px' }}>
         {expanded
-          ? <Logo size={34} caption="MEAL PREP" />
-          : <LogoTile size={34} />}
+          ? <Brand size={34} />
+          : <Brand size={34} mark />}
       </div>
+      {/* FOOD OR WORKOUT. Passed in, so the rail itself stays a plain
+          list of destinations that knows nothing about either store. */}
+      {switcher && <div style={{ marginBottom: 18, marginInline: expanded ? 0 : -8 }}>{switcher}</div>}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        {ITEMS.map(({ id, label, Icon }) => {
+        {(section === 'workout' ? WORKOUT_ITEMS : ITEMS).map(({ id, label, Icon }) => {
           const on = active === id
           const badge = badges[id]
           return (
@@ -129,7 +142,7 @@ export default function Rail({ active, onChange, expanded, onToggle, badges = {}
 
       <div style={{ flex: 1 }} />
 
-      <button
+      {section === 'food' && <button
         onClick={() => onChange('goals')}
         aria-label="Goals"
         title="Goals"
@@ -144,7 +157,7 @@ export default function Rail({ active, onChange, expanded, onToggle, badges = {}
           style={{ flexShrink: 0 }}
         />
         <span style={labelStyle(active === 'goals')}>Goals</span>
-      </button>
+      </button>}
 
       {/* The control that makes the width a choice. Drawn at the
           handoff's 34px, targeted at its own 44px floor — the same
